@@ -458,6 +458,7 @@
     --hero-border-width: {{ section.settings.border_width }}px;
     --hero-border-opacity: {{ section.settings.border_opacity }}%;
     --blur-opacity: {{ section.settings.reflection_opacity | divided_by: 100.0 }};
+    --hero-desktop-media-fit: {{ section.settings.desktop_media_fit }};
     --hero-mobile-media-fit: {{ section.settings.mobile_media_fit }};
     {% if section.settings.section_height == 'custom' %}
       --hero-min-height: {{ section.settings.section_height_custom }}svh;
@@ -621,7 +622,7 @@
   .hero__media {
     height: 100%;
     width: 100%;
-    object-fit: cover;
+    object-fit: var(--hero-desktop-media-fit, cover);
     object-position: center center;
     overflow: hidden;
     position: relative;
@@ -1230,6 +1231,22 @@
       "id": "color_scheme",
       "label": "t:settings.color_scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "desktop_media_fit",
+      "label": "Desktop image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        }
+      ],
+      "default": "cover"
     },
     {
       "type": "checkbox",
