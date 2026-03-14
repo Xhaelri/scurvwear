@@ -8,7 +8,11 @@
     color-categories
     spacing-style
   "
-  style="{% render 'spacing-style', settings: section.settings %}"
+  style="
+    {% render 'spacing-style', settings: section.settings %}
+    --color-categories-gap: {{ section.settings.card_gap }}px;
+    --color-categories-image-ratio: {{ section.settings.image_ratio }};
+  "
   data-testid="color-categories-{{ section.id }}"
 >
   {% if section.settings.heading != blank or section.settings.subheading != blank %}
@@ -31,12 +35,8 @@
         {% liquid
           assign card_link = block.settings.link
           assign tag_text = block.settings.tag | strip
-          assign image_sizes = '(min-width: 750px) '
-            | append: section.settings.card_width_desktop
-            | append: 'px, '
-            | append: section.settings.card_width_mobile
-            | append: 'px'
         %}
+        {% capture image_sizes %}(min-width: 750px) {{ section.settings.card_width_desktop }}px, {{ section.settings.card_width_mobile }}px{% endcapture %}
 
         <article
           class="color-categories__card"
@@ -80,7 +80,15 @@
             {% endif %}
 
             {% if tag_text != blank %}
-              <span class="color-categories__tag">{{ tag_text }}</span>
+              <span
+                class="color-categories__tag"
+                style="
+                  --color-categories-tag-background: {{ block.settings.tag_background }};
+                  --color-categories-tag-foreground: {{ block.settings.tag_text_color }};
+                "
+              >
+                {{ tag_text }}
+              </span>
             {% endif %}
           </div>
 
@@ -131,9 +139,9 @@
 
   .color-categories__scroller {
     display: flex;
-    gap: {{ section.settings.card_gap }}px;
     overflow-x: auto;
     padding-bottom: 0.5rem;
+    padding-right: var(--color-categories-gap);
     scroll-snap-type: x proximity;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -146,7 +154,12 @@
   .color-categories__card {
     flex: 0 0 var(--card-width);
     width: var(--card-width);
+    margin-right: var(--color-categories-gap);
     scroll-snap-align: start;
+  }
+
+  .color-categories__card:last-child {
+    margin-right: 0;
   }
 
   .color-categories__card-link {
@@ -161,7 +174,7 @@
     overflow: hidden;
     border-radius: var(--card-radius);
     background: rgba(0, 0, 0, 0.06);
-    aspect-ratio: {{ section.settings.image_ratio }};
+    aspect-ratio: var(--color-categories-image-ratio);
   }
 
   .color-categories__image,
@@ -197,8 +210,8 @@
     right: 0.75rem;
     padding: 0.3rem 0.7rem;
     border-radius: 999px;
-    background: rgb(var(--color-background));
-    color: rgb(var(--color-foreground));
+    background: var(--color-categories-tag-background);
+    color: var(--color-categories-tag-foreground);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -371,6 +384,18 @@
           "id": "tag",
           "label": "Badge",
           "info": "Optional small label like NEW."
+        },
+        {
+          "type": "color",
+          "id": "tag_background",
+          "label": "Badge background",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "tag_text_color",
+          "label": "Badge text color",
+          "default": "#111111"
         },
         {
           "type": "url",

@@ -26,9 +26,6 @@
   based on the .header[transparent] selector
 {% endcomment %}
 <a
-  {% if template.name == 'index' and block_settings.hide_logo_on_home_page %}
-    data-hidden-on-home-page
-  {% endif %}
   href="{{ routes.root_url }}"
   class="size-style spacing-style header-logo"
   style="
@@ -93,18 +90,6 @@
 
     /* Make sure the logo visually hugs the left edge of the column when it is the first item in the left column */
     margin-inline: calc(-1 * var(--padding-inline-start));
-
-    &[data-hidden-on-home-page] {
-      display: none;
-
-      #header-component:is(
-          [sticky='always']:not([data-scroll-direction='none']),
-          [sticky='scroll-up'][data-scroll-direction='up']
-        )
-        & {
-        display: flex;
-      }
-    }
 
     @media screen and (max-width: 749px) {
       padding: 0;

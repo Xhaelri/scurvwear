@@ -638,6 +638,41 @@
   }
 
   @media screen and (max-width: 749px) {
+    .hero {
+      min-height: auto;
+    }
+
+    .hero__container {
+      display: grid;
+      align-items: start;
+      align-content: start;
+    }
+
+    .hero__media-grid {
+      position: relative;
+      inset: auto;
+      min-height: auto;
+    }
+
+    .hero__content-wrapper,
+    .hero__content-wrapper.page-width {
+      grid-column: 1 / -1;
+    }
+
+    .hero__media-wrapper,
+    picture.hero__media {
+      display: block;
+      width: 100%;
+    }
+
+    .hero__media,
+    picture.hero__media img.hero__media {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      object-position: center center;
+    }
+
     .hero__media-wrapper--desktop {
       display: none;
     }
@@ -653,7 +688,11 @@
     /* Mobile stacking */
     .hero--stack-mobile .hero__media-grid {
       grid-template-columns: 1fr;
-      grid-template-rows: repeat(var(--hero-media-count-mobile, 1), calc(100% / var(--hero-media-count-mobile, 1)));
+      grid-template-rows: repeat(var(--hero-media-count-mobile, 1), auto);
+    }
+
+    .hero--stack-mobile .hero__media {
+      height: auto;
     }
   }
 
